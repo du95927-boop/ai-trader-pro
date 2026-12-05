@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI TRADER PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080e19;color:#fff;
+ font-family:Arial,sans-serif;padding:20px
+}
+header{text-align:center;padding:20px}
+h1{color:#31d6a0;font-size:27px}
+.sub{color:#91a0b5}
+.card{
+ background:#111c2c;border:1px solid #26384e;
+ border-radius:15px;padding:18px;margin:15px 0
+}
+h3{color:#31d6a0;margin-top:0}
+button{
+ background:#16a879;color:white;border:0;
+ padding:14px;border-radius:10px;
+ font-size:16px;width:100%;margin-top:12px
+}
+input,select{
+ width:100%;padding:13px;margin-top:10px;
+ background:#081322;color:white;
+ border:1px solid #34465d;border-radius:9px
+}
+#preview{
+ width:100%;margin-top:15px;border-radius:10px;
+ display:none
+}
+.result{
+ background:#0b2530;padding:15px;
+ border-radius:10px;margin-top:12px
+}
+.green{color:#31d6a0}
+.yellow{color:#ffd166}
+.small{font-size:12px;color:#91a0b5;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+ <h1>🤖 AI TRADER PRO</h1>
+ <div class="sub">Smart Chart Scanner Dashboard</div>
+ <p class="green">● EDUCATIONAL DEMO</p>
+</header>
+
+<div class="card">
+ <h3>📊 Market Settings</h3>
+ <label>Trading Pair</label>
+ <select id="pair">
+  <option>XAUUSD - Gold</option>
+  <option>EURUSD</option>
+  <option>GBPUSD</option>
+  <option>BTCUSD</option>
+ </select>
+ <label>Timeframe</label>
+ <select id="tf">
+  <option>H1</option>
+  <option>M15</option>
+  <option>M30</option>
+  <option>H4</option>
+  <option>D1</option>
+ </select>
+</div>
+
+<div class="card">
+ <h3>📷 Upload MT5 Chart</h3>
+ <input type="file" id="chart" accept="image/*">
+ <img id="preview" alt="Chart preview">
+ <button onclick="scan()">Scan Chart</button>
+</div>
+
+<div class="card">
+ <h3>🧠 Chart Analysis</h3>
+ <div id="result" class="result">
+  <p class="yellow">WAITING FOR CHART</p>
+  Upload your MT5 screenshot to begin.
+ </div>
+</div>
+
+<div class="card">
+ <h3>📈 Analysis Checklist</h3>
+ <p>RSI: <span id="rsi">Not available</span></p>
+ <p>MACD: <span id="macd">Not available</span></p>
+ <p>Trend: <span id="trend">Not available</span></p>
+ <p>Volume: <span id="volume">Not available</span></p>
+</div>
+
+<div class="card">
+ <h3>⚠️ Risk Notice</h3>
+ <p class="small">
+ This is an educational demo, not a real AI trading system.
+ Image upload alone does not calculate RSI or MACD.
+ No BUY or SELL recommendation is provided.
+ Always verify market data independently.
+ </p>
+</div>
+
+<script>
+const file=document.getElementById("chart");
+file.addEventListener("change",function(){
+ const f=this.files[0];
+ if(!f)return;
+ if(!f.type.startsWith("image/")){
+  alert("Please upload an image.");
+  return;
+ }
+ const img=document.getElementById("preview");
+ img.src=URL.createObjectURL(f);
+ img.style.display="block";
+ document.getElementById("result").innerHTML=
+ "<p class='green'>Chart uploaded successfully!</p>";
+});
+
+function scan(){
+ if(!file.files.length){
+  alert("Please upload an MT5 chart first.");
+  return;
+ }
+ document.getElementById("result").innerHTML=
+ "<p class='yellow'>DEMO MODE</p>"+
+ "<p>Chart image received.</p>"+
+ "<p>Automated technical analysis is not connected yet.</p>"+
+ "<p>Please verify RSI, MACD and trend manually in MT5.</p>";
+ document.getElementById("rsi").textContent="Not calculated";
+ document.getElementById("macd").textContent="Not calculated";
+ document.getElementById("trend").textContent="Needs verification";
+ document.getElementById("volume").textContent="Needs verification";
+}
+</script>
+</body>
+</html>
